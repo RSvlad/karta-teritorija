@@ -29,6 +29,8 @@ const screens: { name: string; show: (page: Page) => Promise<void> }[] = [
 ];
 
 async function prepare(page: Page, theme: 'light' | 'dark', script: 'cyr' | 'lat') {
+  // The result card fades in; a scan during the fade reads the text as low contrast.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(
     ([themeKey, themeValue, scriptKey, scriptValue]) => {
       localStorage.setItem(themeKey!, themeValue!);
