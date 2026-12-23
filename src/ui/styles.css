@@ -163,18 +163,25 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 .map-marker:focus-visible { outline: 3px solid #0e1b2e; outline-offset: 3px; }
 .map-sheet .card { margin-top: .5rem; }
 .map-sheet .close { display: flex; float: none; margin: 0 0 .5rem auto; min-height: 44px; padding: .3rem .8rem; }
+.sheet-handle { display: none; }
 
 /* Phone: the card is a bottom sheet over the map. */
 @media (max-width: 47.99rem) {
   .map-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; max-height: 58vh; overflow-y: auto;
-    padding: .75rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); background: var(--bg);
-    border-top: 1px solid var(--line); border-radius: 24px 24px 0 0; box-shadow: 0 -8px 32px rgba(0, 0, 0, .28); }
-  .map-sheet::before { content: ''; display: block; width: 2.5rem; height: .3rem; margin: 0 auto .35rem; background: var(--field); border-radius: 99px; }
+    padding: 0 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); background: var(--bg);
+    border-top: 1px solid var(--line); border-radius: 24px 24px 0 0; box-shadow: 0 -8px 32px rgba(0, 0, 0, .28); transition: transform .2s ease-out; }
+  .map-sheet.dragging { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .map-sheet { transition: none; } }
+  /* The handle stays at the top while the card scrolls. touch-action keeps the page from scrolling instead. */
+  .sheet-handle { display: flow-root; position: sticky; top: 0; z-index: 1; height: 2rem; margin: 0 -1rem; background: var(--bg);
+    touch-action: none; cursor: grab; }
+  .sheet-handle::before { content: ''; display: block; width: 2.5rem; height: .3rem; margin: .75rem auto 0; background: var(--field); border-radius: 99px; }
+  .map-sheet.dragging .sheet-handle { cursor: grabbing; }
   .card-title, .card .card-title { font-size: 1.5rem; }
   /* In the sheet the card is not a second box: the sheet is the box. The close button sits in its top corner. */
   .map-sheet .card { margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
   .map-sheet .card .card-title { padding-right: 5.5rem; font-size: 1.3125rem; }
-  .map-sheet .close { position: absolute; top: .9rem; right: 1rem; margin: 0; }
+  .map-sheet .close { position: absolute; top: 2rem; right: 1rem; margin: 0; }
 }
 /* Desktop: map and a side panel, wider than the search column. */
 @media (min-width: 48rem) {
