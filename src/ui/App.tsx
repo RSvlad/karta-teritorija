@@ -10,6 +10,7 @@ import { daysLabel, staleAgeDays } from './freshness';
 import { capitalText, peopleText, resultText } from './shareText';
 import { formatDistance, nearest } from '../geo/geo';
 import { PrintMaps, preparePrintMaps } from './PrintMap';
+import { MapSheet } from './MapSheet';
 import { useRoute } from './route';
 import type { Route } from './route';
 import { nextTheme, setScript, setTheme, tx, useScript, useTheme } from './prefs';
@@ -898,14 +899,13 @@ function MapSection({ cityId, data, resolver, request }: {
               <p class="muted" role="status">Учитавање мапе…</p>
             )}
             {selected && (
-              <aside class="map-sheet" aria-label="Детаљи изабраног на мапи">
-                <button type="button" class="button secondary close" onClick={() => setSelected(null)}>Затвори</button>
+              <MapSheet onClose={() => setSelected(null)}>
                 {place ? (
                   <PlaceCard place={place} resolver={resolver} city={data.name} cityId={cityId} updated={data.updated} />
                 ) : (
                   <TerritoryCard territoryId={selected.id} resolver={resolver} city={data.name} cityId={cityId} updated={data.updated} />
                 )}
-              </aside>
+              </MapSheet>
             )}
           </div>
         </div>
